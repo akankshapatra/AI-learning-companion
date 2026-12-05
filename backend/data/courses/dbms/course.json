@@ -1,0 +1,83 @@
+{
+  "course_id": "dbms",
+  "course_code": "DBMS",
+  "course_name": "Database Management Systems",
+  "default_days_until_exam": 5,
+  "default_daily_hours": 2.0,
+  "default_weak_subtopics": {
+    "normalization": ["partial dependency", "3NF lossless join"]
+  },
+  "topics": [
+    {
+      "topic_id": "er_model",
+      "title": "ER & Relational Model",
+      "module": "Module 1: Data Modeling",
+      "exam_weight": 0.15,
+      "prerequisites": [],
+      "base_mastery": 0.72,
+      "subtopics": [
+        "entity sets and weak entities",
+        "cardinality & participation constraints",
+        "ER to relational table mapping",
+        "superkey, candidate key, primary key, foreign key"
+      ]
+    },
+    {
+      "topic_id": "sql_joins",
+      "title": "SQL Queries & Joins",
+      "module": "Module 2: Querying & Algebra",
+      "exam_weight": 0.20,
+      "prerequisites": ["er_model"],
+      "base_mastery": 0.81,
+      "subtopics": [
+        "INNER vs LEFT/RIGHT/FULL OUTER JOIN",
+        "GROUP BY, HAVING vs WHERE",
+        "correlated subqueries & EXISTS",
+        "relational algebra division and projection"
+      ]
+    },
+    {
+      "topic_id": "normalization",
+      "title": "Functional Dependencies & Normal Forms (1NF-BCNF)",
+      "module": "Module 3: Schema Design",
+      "exam_weight": 0.25,
+      "prerequisites": ["er_model"],
+      "base_mastery": 0.42,
+      "subtopics": [
+        "attribute closure & candidate key finding",
+        "partial dependency",
+        "transitive dependency",
+        "3NF lossless join",
+        "BCNF decomposition & dependency preservation"
+      ]
+    },
+    {
+      "topic_id": "indexing",
+      "title": "Indexing & B+ Trees",
+      "module": "Module 4: Storage & Indexing",
+      "exam_weight": 0.15,
+      "prerequisites": ["sql_joins"],
+      "base_mastery": 0.55,
+      "subtopics": [
+        "dense vs sparse & clustering indexes",
+        "B+ tree order & node capacity",
+        "B+ tree split & leaf linked list",
+        "hash indexing vs B+ tree range queries"
+      ]
+    },
+    {
+      "topic_id": "transactions",
+      "title": "Transactions, ACID & Concurrency Control",
+      "module": "Module 5: Transaction Management",
+      "exam_weight": 0.25,
+      "prerequisites": ["normalization"],
+      "base_mastery": 0.64,
+      "subtopics": [
+        "ACID properties & transaction states",
+        "conflict serializability & precedence graph",
+        "strict 2PL & deadlock prevention",
+        "recoverable & cascadeless schedules"
+      ]
+    }
+  ]
+}

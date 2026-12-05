@@ -1,0 +1,297 @@
+{
+  "er_model": [
+    {
+      "question_id": "dbms_er_1",
+      "topic_id": "er_model",
+      "subtopic": "entity sets and weak entities",
+      "question_type": "mcq",
+      "prompt": "In an ER diagram, what forms the primary key of a relational table mapped from a weak entity set?",
+      "options": [
+        "Only the weak entity's partial key (discriminator)",
+        "The owner strong entity's primary key combined with the weak entity's partial key",
+        "A surrogate auto-increment key unrelated to the owner entity",
+        "All attributes of the weak entity set"
+      ],
+      "correct_answer": "The owner strong entity's primary key combined with the weak entity's partial key",
+      "explanation": "A weak entity lacks a full primary key on its own, so its relational table uses {owner_pk, partial_key} as its primary key."
+    },
+    {
+      "question_id": "dbms_er_2",
+      "topic_id": "er_model",
+      "subtopic": "ER to relational table mapping",
+      "question_type": "mcq",
+      "prompt": "Two strong entities Student and Course participate in an M:N relationship Enrolls(grade). What is the minimum number of relational tables required?",
+      "options": ["2", "3", "4", "1"],
+      "correct_answer": "3",
+      "explanation": "Strong entities map to 2 tables (Student, Course) and an M:N relationship always requires a 3rd junction table (Enrolls)."
+    },
+    {
+      "question_id": "dbms_er_3",
+      "topic_id": "er_model",
+      "subtopic": "superkey, candidate key, primary key, foreign key",
+      "question_type": "mcq",
+      "prompt": "Which statement accurately distinguishes a candidate key from a superkey?",
+      "options": [
+        "A candidate key may contain NULL values, whereas a superkey cannot",
+        "A superkey is always minimal, whereas a candidate key can have extra attributes",
+        "A candidate key is a minimal superkey with no redundant attributes",
+        "Every superkey is a foreign key in another relation"
+      ],
+      "correct_answer": "A candidate key is a minimal superkey with no redundant attributes",
+      "explanation": "A candidate key uniquely identifies tuples and no proper subset of it is a superkey."
+    },
+    {
+      "question_id": "dbms_er_4",
+      "topic_id": "er_model",
+      "subtopic": "cardinality & participation constraints",
+      "question_type": "mcq",
+      "prompt": "Total participation of an entity set E in a relationship R is represented in ER notation by:",
+      "options": [
+        "A dashed oval",
+        "A double line connecting E to R",
+        "A dashed underline",
+        "A single arrow pointing away from R"
+      ],
+      "correct_answer": "A double line connecting E to R",
+      "explanation": "Total participation (every entity in E must participate in at least one instance of R) is drawn with a double line."
+    }
+  ],
+  "sql_joins": [
+    {
+      "question_id": "dbms_sql_1",
+      "topic_id": "sql_joins",
+      "subtopic": "GROUP BY, HAVING vs WHERE",
+      "question_type": "mcq",
+      "prompt": "Why does `SELECT dept, COUNT(*) FROM Emp WHERE COUNT(*) > 5 GROUP BY dept` fail in SQL?",
+      "options": [
+        "GROUP BY must appear before FROM",
+        "WHERE filters rows before grouping and cannot evaluate aggregate functions like COUNT(*)",
+        "COUNT(*) can only be used with LEFT JOIN",
+        "HAVING cannot be used together with GROUP BY"
+      ],
+      "correct_answer": "WHERE filters rows before grouping and cannot evaluate aggregate functions like COUNT(*)",
+      "explanation": "Logical SQL execution evaluates WHERE before GROUP BY; group-level aggregate filters belong in HAVING."
+    },
+    {
+      "question_id": "dbms_sql_2",
+      "topic_id": "sql_joins",
+      "subtopic": "correlated subqueries & EXISTS",
+      "question_type": "mcq",
+      "prompt": "What happens when `WHERE dept_id NOT IN (SELECT dept_id FROM Dept)` runs and `Dept` contains a row where `dept_id` is NULL?",
+      "options": [
+        "It ignores the NULL row and returns unmatched employees",
+        "It returns 0 rows because `dept_id != NULL` evaluates to UNKNOWN",
+        "It throws a syntax error",
+        "It returns all rows from Emp"
+      ],
+      "correct_answer": "It returns 0 rows because `dept_id != NULL` evaluates to UNKNOWN",
+      "explanation": "NOT IN expands to `x != v1 AND x != NULL`, which evaluates to UNKNOWN for every row. Use NOT EXISTS instead."
+    },
+    {
+      "question_id": "dbms_sql_3",
+      "topic_id": "sql_joins",
+      "subtopic": "INNER vs LEFT/RIGHT/FULL OUTER JOIN",
+      "question_type": "mcq",
+      "prompt": "Which join returns all rows from the left table and fills NULL for right-table columns when no match exists?",
+      "options": [
+        "INNER JOIN",
+        "RIGHT OUTER JOIN",
+        "LEFT OUTER JOIN",
+        "CROSS JOIN"
+      ],
+      "correct_answer": "LEFT OUTER JOIN",
+      "explanation": "LEFT OUTER JOIN preserves all left-side tuples and pads unmatched right-side attributes with NULL."
+    },
+    {
+      "question_id": "dbms_sql_4",
+      "topic_id": "sql_joins",
+      "subtopic": "relational algebra division and projection",
+      "question_type": "mcq",
+      "prompt": "Which relational algebra operation directly expresses a 'for all' query (e.g., students enrolled in ALL core courses)?",
+      "options": [
+        "Natural Join",
+        "Division (÷)",
+        "Cartesian Product (×)",
+        "Selection (σ)"
+      ],
+      "correct_answer": "Division (÷)",
+      "explanation": "Relational algebra division R ÷ S finds X values in R(X, Y) paired with every Y value in S(Y)."
+    }
+  ],
+  "normalization": [
+    {
+      "question_id": "dbms_norm_1",
+      "topic_id": "normalization",
+      "subtopic": "partial dependency",
+      "question_type": "mcq",
+      "prompt": "Relation Enroll(StudentID, CourseID, StudentName, Grade) has FDs {StudentID, CourseID} -> Grade and StudentID -> StudentName. Why does it violate 2NF?",
+      "options": [
+        "Grade depends on the full candidate key",
+        "StudentName is a non-prime attribute depending on StudentID, a proper subset of the candidate key",
+        "There is a multivalued attribute in the table",
+        "Every relation with 4 attributes automatically violates 2NF"
+      ],
+      "correct_answer": "StudentName is a non-prime attribute depending on StudentID, a proper subset of the candidate key",
+      "explanation": "2NF forbids partial dependencies where a non-prime attribute depends on only part of a composite candidate key."
+    },
+    {
+      "question_id": "dbms_norm_2",
+      "topic_id": "normalization",
+      "subtopic": "3NF lossless join",
+      "question_type": "mcq",
+      "prompt": "A binary decomposition of relation R into R1 and R2 is guaranteed to have a lossless join if and only if:",
+      "options": [
+        "R1 and R2 have no common attributes",
+        "(R1 ∩ R2)+ contains R1 or (R1 ∩ R2)+ contains R2",
+        "R1 and R2 have the exact same number of attributes",
+        "Every functional dependency in R is preserved inside R1 alone"
+      ],
+      "correct_answer": "(R1 ∩ R2)+ contains R1 or (R1 ∩ R2)+ contains R2",
+      "explanation": "For a lossless binary join, the intersection R1 ∩ R2 must functionally determine all attributes of at least one of R1 or R2 (i.e., be a superkey of R1 or R2)."
+    },
+    {
+      "question_id": "dbms_norm_3",
+      "topic_id": "normalization",
+      "subtopic": "BCNF decomposition & dependency preservation",
+      "question_type": "mcq",
+      "prompt": "Which statement accurately compares 3NF and BCNF?",
+      "options": [
+        "BCNF always preserves both lossless join and all functional dependencies, whereas 3NF does not",
+        "3NF always guarantees lossless join and dependency preservation, whereas BCNF may lose dependency preservation",
+        "A relation in BCNF can still have transitive dependencies of non-prime attributes",
+        "3NF is strictly stronger than BCNF"
+      ],
+      "correct_answer": "3NF always guarantees lossless join and dependency preservation, whereas BCNF may lose dependency preservation",
+      "explanation": "3NF allows X -> Y when Y - X is prime, which ensures every schema has a lossless, dependency-preserving 3NF decomposition. BCNF removes that exception and can sacrifice dependency preservation."
+    },
+    {
+      "question_id": "dbms_norm_4",
+      "topic_id": "normalization",
+      "subtopic": "attribute closure & candidate key finding",
+      "question_type": "mcq",
+      "prompt": "Given R(A, B, C, D) with FDs {AB -> C, C -> D, D -> A}, what are all the candidate keys of R?",
+      "options": [
+        "AB only",
+        "AB, BC, BD",
+        "C and D",
+        "ABCD"
+      ],
+      "correct_answer": "AB, BC, BD",
+      "explanation": "B never appears on any RHS so B is essential. (AB)+ = ABCD, (BC)+ = BCDA, and (BD)+ = BDAC."
+    }
+  ],
+  "indexing": [
+    {
+      "question_id": "dbms_idx_1",
+      "topic_id": "indexing",
+      "subtopic": "B+ tree order & node capacity",
+      "question_type": "mcq",
+      "prompt": "Block size is 1024 bytes, search key is 12 bytes, and block pointer is 8 bytes. What is the maximum order p (block pointers) of a B+ tree internal node?",
+      "options": ["50", "51", "52", "64"],
+      "correct_answer": "51",
+      "explanation": "p*8 + (p - 1)*12 <= 1024 => 20p - 12 <= 1024 => 20p <= 1036 => p = 51."
+    },
+    {
+      "question_id": "dbms_idx_2",
+      "topic_id": "indexing",
+      "subtopic": "dense vs sparse & clustering indexes",
+      "question_type": "mcq",
+      "prompt": "Why must a secondary index on a non-ordering field be dense?",
+      "options": [
+        "Because data records are not physically sorted by the secondary search key",
+        "Because secondary indexes cannot store block pointers",
+        "Because sparse indexes take more disk space than dense indexes",
+        "Because primary keys are always strings"
+      ],
+      "correct_answer": "Because data records are not physically sorted by the secondary search key",
+      "explanation": "A sparse index relies on records being physically ordered by the search key; for unsorted secondary fields, every record needs an index entry."
+    },
+    {
+      "question_id": "dbms_idx_3",
+      "topic_id": "indexing",
+      "subtopic": "hash indexing vs B+ tree range queries",
+      "question_type": "mcq",
+      "prompt": "Which index structure is clearly superior for range queries like `WHERE salary BETWEEN 50000 AND 90000`?",
+      "options": [
+        "Static Hash Index",
+        "Extendible Hash Index",
+        "B+ Tree Index with linked leaf nodes",
+        "Linear Hash Index"
+      ],
+      "correct_answer": "B+ Tree Index with linked leaf nodes",
+      "explanation": "Hash indexes scatter keys into buckets (great for equality, poor for ranges), while B+ tree leaves are ordered and sequentially linked."
+    },
+    {
+      "question_id": "dbms_idx_4",
+      "topic_id": "indexing",
+      "subtopic": "B+ tree split & leaf linked list",
+      "question_type": "mcq",
+      "prompt": "When a B+ tree leaf node splits due to overflow, how is the separator key propagated to the parent?",
+      "options": [
+        "Deleted from both leaves and pushed up",
+        "Copied up to the parent while remaining in the leaf level",
+        "Sent to the root only",
+        "Hashed into an overflow bucket"
+      ],
+      "correct_answer": "Copied up to the parent while remaining in the leaf level",
+      "explanation": "B+ tree leaves must retain all search keys for sequential scans, so leaf splits copy up a key, whereas internal node splits push up the middle key."
+    }
+  ],
+  "transactions": [
+    {
+      "question_id": "dbms_tx_1",
+      "topic_id": "transactions",
+      "subtopic": "conflict serializability & precedence graph",
+      "question_type": "mcq",
+      "prompt": "Consider schedule S: R1(X), R2(X), W1(X), W2(X). Is S conflict serializable?",
+      "options": [
+        "Yes, equivalent to T1 -> T2",
+        "Yes, equivalent to T2 -> T1",
+        "No, because the precedence graph contains a cycle between T1 and T2",
+        "Cannot be determined without knowing the initial value of X"
+      ],
+      "correct_answer": "No, because the precedence graph contains a cycle between T1 and T2",
+      "explanation": "R2(X) before W1(X) creates edge T2 -> T1, and R1(X) before W2(X) creates edge T1 -> T2, forming a cycle."
+    },
+    {
+      "question_id": "dbms_tx_2",
+      "topic_id": "transactions",
+      "subtopic": "strict 2PL & deadlock prevention",
+      "question_type": "mcq",
+      "prompt": "What additional rule distinguishes Strict 2PL from Basic 2PL?",
+      "options": [
+        "Shared locks are never acquired",
+        "All exclusive (X) locks are held until the transaction commits or aborts",
+        "Transactions cannot read the same item concurrently",
+        "Deadlocks are completely impossible under Strict 2PL"
+      ],
+      "correct_answer": "All exclusive (X) locks are held until the transaction commits or aborts",
+      "explanation": "Holding exclusive locks until commit/abort prevents dirty reads and cascading aborts, though deadlocks can still occur."
+    },
+    {
+      "question_id": "dbms_tx_3",
+      "topic_id": "transactions",
+      "subtopic": "recoverable & cascadeless schedules",
+      "question_type": "mcq",
+      "prompt": "Which property guarantees that dirty reads and cascading rollbacks cannot happen?",
+      "options": [
+        "Recoverability alone",
+        "Cascadeless (ACA) schedule — transactions only read values written by committed transactions",
+        "Basic Two-Phase Locking",
+        "View equivalence"
+      ],
+      "correct_answer": "Cascadeless (ACA) schedule — transactions only read values written by committed transactions",
+      "explanation": "In a cascadeless schedule, a transaction never reads uncommitted writes, eliminating cascading aborts."
+    },
+    {
+      "question_id": "dbms_tx_4",
+      "topic_id": "transactions",
+      "subtopic": "ACID properties & transaction states",
+      "question_type": "mcq",
+      "prompt": "Which ACID property ensures that changes of a committed transaction persist even after a power failure?",
+      "options": ["Atomicity", "Consistency", "Isolation", "Durability"],
+      "correct_answer": "Durability",
+      "explanation": "Durability is enforced by the recovery subsystem (redo / write-ahead logging) so committed updates survive crashes."
+    }
+  ]
+}
